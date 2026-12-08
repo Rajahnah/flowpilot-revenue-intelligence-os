@@ -1,0 +1,80 @@
+{
+  "name": "FlowPilot - Invalid Classification Test Lab",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "290dc57c-ebc7-4303-9bb7-354171e6c1ba",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn [{\n  json: {\n    test_id: \"FP-IC-004\",\n    description: \"Missing AI assessment object\",\n    expected: {\n      execution_status: \"REJECTED\",\n      error_message: \"Missing or invalid AI assessment.\"\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c968df4c-2f67-4650-ae1a-83fd335fa6c6",
+      "name": "Generate Test Cases"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\n// FLOWPILOT LEAD SCORING ENGINE\n// Scoring Model Version: 1.2\n// Purpose: Deterministic, evidence-based lead scoring\n\n// 1. Retrieve the structured AI assessment\n\nconst assessment = $json.output;\n\n// 2. Define the weighted business scoring rules\n\nconst scoringRules = {\n  service_alignment: {\n    direct: 30,\n    partial: 15,\n    none: 0,\n    unknown: 0\n  },\n\n  purchase_readiness: {\n    ready_to_purchase: 25,\n    evaluating: 15,\n    early_research: 5,\n    unknown: 0\n  },\n\n  budget_readiness: {\n    approved: 20,\n    under_review: 10,\n    not_established: 0,\n    unknown: 0\n  },\n\n  implementation_timeline: {\n    within_90_days: 15,\n    three_to_six_months: 10,\n    beyond_six_months: 5,\n    unknown: 0\n  },\n\n  decision_authority: {\n    decision_maker: 10,\n    influencer: 5,\n    unknown: 0\n  }\n};\n\n// 3. Validate the assessment structure\n\nif (\n  !assessment ||\n  typeof assessment !== \"object\" ||\n  Array.isArray(assessment)\n) {\n  throw new Error(\"Missing or invalid AI assessment.\");\n}\n\n// 4. Initialize scoring variables\n\nlet leadScore = 0;\n\nconst scoreBreakdown = {};\nconst missingEvidence = [];\n\n// 5. Validate and score each assessment dimension\n\nfor (const dimension of Object.keys(scoringRules)) {\n\n  const classification = assessment[dimension];\n\n  if (\n    typeof classification !== \"string\" ||\n    !Object.prototype.hasOwnProperty.call(\n      scoringRules[dimension],\n      classification\n    )\n  ) {\n    throw new Error(\n      `Invalid classification for ${dimension}: ${classification}`\n    );\n  }\n\n  const points = scoringRules[dimension][classification];\n\n  scoreBreakdown[dimension] = points;\n\n  leadScore += points;\n\n  if (classification === \"unknown\") {\n    missingEvidence.push(dimension);\n  }\n}\n\n// 6. Validate the final numerical score\n\nif (\n  !Number.isInteger(leadScore) ||\n  leadScore < 0 ||\n  leadScore > 100\n) {\n  throw new Error(\"Calculated lead score is outside the permitted range.\");\n}\n\n// 7. Determine qualification status\n\nlet qualificationStatus;\n\nif (assessment.service_alignment === \"unknown\") {\n  qualificationStatus = \"unknown\";\n\n} else if (assessment.service_alignment === \"none\") {\n  qualificationStatus = \"unqualified\";\n\n} else if (\n  assessment.service_alignment === \"direct\" &&\n  leadScore >= 50\n) {\n  qualificationStatus = \"qualified\";\n\n} else {\n  qualificationStatus = \"potential\";\n}\n\n// 8. Determine operational priority\n\nlet priority;\n\nif (\n  qualificationStatus === \"unknown\" ||\n  qualificationStatus === \"unqualified\"\n) {\n  priority = \"unknown\";\n\n} else if (leadScore >= 80) {\n\n  priority =\n    qualificationStatus === \"qualified\"\n      ? \"high\"\n      : \"unknown\";\n\n} else if (leadScore >= 50) {\n  priority = \"medium\";\n\n} else {\n  priority = \"low\";\n}\n\n// 9. Calculate assessment completeness\n\nconst totalDimensions = Object.keys(scoringRules).length;\n\nconst knownDimensions =\n  totalDimensions - missingEvidence.length;\n\nconst assessmentCompleteness = Math.round(\n  (knownDimensions / totalDimensions) * 100\n);\n\n// 10. Return the enhanced assessment record\n\nreturn {\n  json: {\n    ...assessment,\n\n    lead_score: leadScore,\n    qualification_status: qualificationStatus,\n    priority: priority,\n\n    score_breakdown: scoreBreakdown,\n    missing_evidence: missingEvidence,\n    assessment_completeness: assessmentCompleteness,\n\n    scoring_model_version: \"1.2\",\n    scoring_method: \"deterministic_weighted\"\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        0
+      ],
+      "id": "6c08bedc-bed2-48c6-b941-bb87dc69eb49",
+      "name": "Lead Scoring Engine"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Generate Test Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Test Cases": {
+      "main": [
+        [
+          {
+            "node": "Lead Scoring Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Scoring Engine": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": []
+}
