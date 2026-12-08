@@ -1,0 +1,201 @@
+[
+  {
+    "report_name": "FlowPilot Routing QA Report",
+    "test_suite": "Routing Boundary and Exception Analysis",
+    "execution_timestamp": "2026-12-07T23:16:12.463Z",
+    "workflow_version": "1.2",
+    "overall_status": "PASS",
+    "expected_tests": 16,
+    "total_tests": 16,
+    "passed_tests": 16,
+    "failed_tests": 0,
+    "test_pass_rate": 100,
+    "missing_test_ids": [],
+    "duplicate_test_ids": [],
+    "unexpected_test_ids": [],
+    "expected_distribution": {
+      "High": 2,
+      "Medium": 2,
+      "Low": 2,
+      "Manual": 10
+    },
+    "actual_distribution": {
+      "High": 2,
+      "Medium": 2,
+      "Low": 2,
+      "Manual": 10
+    },
+    "quality_checks": {
+      "record_count_matches": true,
+      "no_missing_records": true,
+      "no_duplicate_records": true,
+      "no_unexpected_records": true,
+      "all_routing_decisions_correct": true,
+      "routing_distribution_matches": true
+    },
+    "failed_test_details": [],
+    "test_results": [
+      {
+        "test_id": "FP-RT-005",
+        "description": "Exact high threshold",
+        "lead_score": 80,
+        "qualification_status": "qualified",
+        "priority": "high",
+        "expected_route": "High",
+        "actual_route": "High",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-006",
+        "description": "Maximum score",
+        "lead_score": 100,
+        "qualification_status": "qualified",
+        "priority": "high",
+        "expected_route": "High",
+        "actual_route": "High",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-003",
+        "description": "Exact medium threshold",
+        "lead_score": 50,
+        "qualification_status": "qualified",
+        "priority": "medium",
+        "expected_route": "Medium",
+        "actual_route": "Medium",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-004",
+        "description": "Below high threshold",
+        "lead_score": 79,
+        "qualification_status": "qualified",
+        "priority": "medium",
+        "expected_route": "Medium",
+        "actual_route": "Medium",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-001",
+        "description": "Minimum score",
+        "lead_score": 0,
+        "qualification_status": "potential",
+        "priority": "low",
+        "expected_route": "Low",
+        "actual_route": "Low",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-002",
+        "description": "Below medium threshold",
+        "lead_score": 49,
+        "qualification_status": "potential",
+        "priority": "low",
+        "expected_route": "Low",
+        "actual_route": "Low",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-007",
+        "description": "Partial alignment override",
+        "lead_score": 85,
+        "qualification_status": "potential",
+        "priority": "unknown",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-008",
+        "description": "Unqualified lead override",
+        "lead_score": 70,
+        "qualification_status": "unqualified",
+        "priority": "unknown",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-009",
+        "description": "Unknown assessment",
+        "lead_score": 0,
+        "qualification_status": "unknown",
+        "priority": "unknown",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-010",
+        "description": "Negative score",
+        "lead_score": -1,
+        "qualification_status": "potential",
+        "priority": "low",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-011",
+        "description": "Above maximum score",
+        "lead_score": 101,
+        "qualification_status": "qualified",
+        "priority": "high",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-012",
+        "description": "Decimal score",
+        "lead_score": 80.5,
+        "qualification_status": "qualified",
+        "priority": "high",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-013",
+        "description": "String score",
+        "lead_score": "80",
+        "qualification_status": "qualified",
+        "priority": "high",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-014",
+        "description": "Null score",
+        "lead_score": null,
+        "qualification_status": "qualified",
+        "priority": "high",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-015",
+        "description": "Conflicting priority",
+        "lead_score": 90,
+        "qualification_status": "qualified",
+        "priority": "low",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      },
+      {
+        "test_id": "FP-RT-016",
+        "description": "Conflicting qualification",
+        "lead_score": 90,
+        "qualification_status": "unqualified",
+        "priority": "high",
+        "expected_route": "Manual",
+        "actual_route": "Manual",
+        "test_status": "PASS"
+      }
+    ]
+  }
+]
+
