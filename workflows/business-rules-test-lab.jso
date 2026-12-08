@@ -1,0 +1,124 @@
+{
+  "name": "FlowPilot - Business Rules Test Lab",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d1c8692c-eddb-4796-9da5-232d7ddead7d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const testCases = [\n  [\"001\", \"Minimum score boundary\",\n    [\"unknown\", \"unknown\", \"unknown\", \"unknown\", \"unknown\"],\n    [0, \"unknown\", \"unknown\", 0]],\n\n  [\"002\", \"Immediately below qualification threshold\",\n    [\"direct\", \"evaluating\", \"not_established\", \"unknown\", \"unknown\"],\n    [45, \"potential\", \"low\", 60]],\n\n  [\"003\", \"Exact qualification threshold\",\n    [\"direct\", \"evaluating\", \"not_established\", \"beyond_six_months\", \"unknown\"],\n    [50, \"qualified\", \"medium\", 80]],\n\n  [\"004\", \"Immediately below high priority threshold\",\n    [\"direct\", \"ready_to_purchase\", \"under_review\", \"three_to_six_months\", \"unknown\"],\n    [75, \"qualified\", \"medium\", 80]],\n\n  [\"005\", \"Exact high priority threshold\",\n    [\"direct\", \"ready_to_purchase\", \"under_review\", \"three_to_six_months\", \"influencer\"],\n    [80, \"qualified\", \"high\", 100]],\n\n  [\"006\", \"Maximum score boundary\",\n    [\"direct\", \"ready_to_purchase\", \"approved\", \"within_90_days\", \"decision_maker\"],\n    [100, \"qualified\", \"high\", 100]],\n\n  [\"007\", \"Partial alignment eligibility override\",\n    [\"partial\", \"ready_to_purchase\", \"approved\", \"within_90_days\", \"decision_maker\"],\n    [85, \"potential\", \"unknown\", 100]],\n\n  [\"008\", \"Unrelated service eligibility override\",\n    [\"none\", \"ready_to_purchase\", \"approved\", \"within_90_days\", \"decision_maker\"],\n    [70, \"unqualified\", \"unknown\", 100]]\n];\n\nreturn testCases.map(([id, description, input, expected]) => ({\n  json: {\n    test_id: \"FP-BVA-\" + id,\n    description: description,\n    output: {\n      service_alignment: input[0],\n      purchase_readiness: input[1],\n      budget_readiness: input[2],\n      implementation_timeline: input[3],\n      decision_authority: input[4]\n    },\n    expected: {\n      lead_score: expected[0],\n      qualification_status: expected[1],\n      priority: expected[2],\n      assessment_completeness: expected[3]\n    }\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a2bb8795-5144-4d9c-a133-045df6bf77ac",
+      "name": "Generate Test Cases"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\n// FLOWPILOT LEAD SCORING ENGINE\n// Scoring Model Version: 1.2\n// Purpose: Deterministic, evidence-based lead scoring\n\n// 1. Retrieve the structured AI assessment\n\nconst assessment = $json.output;\n\n// 2. Define the weighted business scoring rules\n\nconst scoringRules = {\n  service_alignment: {\n    direct: 30,\n    partial: 15,\n    none: 0,\n    unknown: 0\n  },\n\n  purchase_readiness: {\n    ready_to_purchase: 25,\n    evaluating: 15,\n    early_research: 5,\n    unknown: 0\n  },\n\n  budget_readiness: {\n    approved: 20,\n    under_review: 10,\n    not_established: 0,\n    unknown: 0\n  },\n\n  implementation_timeline: {\n    within_90_days: 15,\n    three_to_six_months: 10,\n    beyond_six_months: 5,\n    unknown: 0\n  },\n\n  decision_authority: {\n    decision_maker: 10,\n    influencer: 5,\n    unknown: 0\n  }\n};\n\n// 3. Validate the assessment structure\n\nif (\n  !assessment ||\n  typeof assessment !== \"object\" ||\n  Array.isArray(assessment)\n) {\n  throw new Error(\"Missing or invalid AI assessment.\");\n}\n\n// 4. Initialize scoring variables\n\nlet leadScore = 0;\n\nconst scoreBreakdown = {};\nconst missingEvidence = [];\n\n// 5. Validate and score each assessment dimension\n\nfor (const dimension of Object.keys(scoringRules)) {\n\n  const classification = assessment[dimension];\n\n  if (\n    typeof classification !== \"string\" ||\n    !Object.prototype.hasOwnProperty.call(\n      scoringRules[dimension],\n      classification\n    )\n  ) {\n    throw new Error(\n      `Invalid classification for ${dimension}: ${classification}`\n    );\n  }\n\n  const points = scoringRules[dimension][classification];\n\n  scoreBreakdown[dimension] = points;\n\n  leadScore += points;\n\n  if (classification === \"unknown\") {\n    missingEvidence.push(dimension);\n  }\n}\n\n// 6. Validate the final numerical score\n\nif (\n  !Number.isInteger(leadScore) ||\n  leadScore < 0 ||\n  leadScore > 100\n) {\n  throw new Error(\"Calculated lead score is outside the permitted range.\");\n}\n\n// 7. Determine qualification status\n\nlet qualificationStatus;\n\nif (assessment.service_alignment === \"unknown\") {\n  qualificationStatus = \"unknown\";\n\n} else if (assessment.service_alignment === \"none\") {\n  qualificationStatus = \"unqualified\";\n\n} else if (\n  assessment.service_alignment === \"direct\" &&\n  leadScore >= 50\n) {\n  qualificationStatus = \"qualified\";\n\n} else {\n  qualificationStatus = \"potential\";\n}\n\n// 8. Determine operational priority\n\nlet priority;\n\nif (\n  qualificationStatus === \"unknown\" ||\n  qualificationStatus === \"unqualified\"\n) {\n  priority = \"unknown\";\n\n} else if (leadScore >= 80) {\n\n  priority =\n    qualificationStatus === \"qualified\"\n      ? \"high\"\n      : \"unknown\";\n\n} else if (leadScore >= 50) {\n  priority = \"medium\";\n\n} else {\n  priority = \"low\";\n}\n\n// 9. Calculate assessment completeness\n\nconst totalDimensions = Object.keys(scoringRules).length;\n\nconst knownDimensions =\n  totalDimensions - missingEvidence.length;\n\nconst assessmentCompleteness = Math.round(\n  (knownDimensions / totalDimensions) * 100\n);\n\n// 10. Return the enhanced assessment record\n\nreturn {\n  json: {\n    ...assessment,\n\n    lead_score: leadScore,\n    qualification_status: qualificationStatus,\n    priority: priority,\n\n    score_breakdown: scoreBreakdown,\n    missing_evidence: missingEvidence,\n    assessment_completeness: assessmentCompleteness,\n\n    scoring_model_version: \"1.2\",\n    scoring_method: \"deterministic_weighted\"\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        0
+      ],
+      "id": "27b05fda-1810-4580-ac6b-d5288f596b83",
+      "name": "Lead Scoring Engine"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\nconst actual = $json;\nconst testCase = $('Generate Test Cases').item.json;\nconst expected = testCase.expected;\n\nconst assertions = Object.keys(expected).map(field => ({\n  field: field,\n  expected: expected[field],\n  actual: actual[field],\n  passed: actual[field] === expected[field]\n}));\n\nconst passedAssertions = assertions.filter(\n  assertion => assertion.passed\n).length;\n\nconst failedAssertions = assertions.filter(\n  assertion => !assertion.passed\n).length;\n\nreturn {\n  json: {\n    test_id: testCase.test_id,\n    description: testCase.description,\n    test_status: failedAssertions === 0\n      ? \"PASS\"\n      : \"FAIL\",\n    total_assertions: assertions.length,\n    passed_assertions: passedAssertions,\n    failed_assertions: failedAssertions,\n    assertions: assertions,\n    expected: expected,\n    actual: {\n      lead_score: actual.lead_score,\n      qualification_status: actual.qualification_status,\n      priority: actual.priority,\n      assessment_completeness: actual.assessment_completeness\n    },\n    scoring_model_version: actual.scoring_model_version,\n    scoring_method: actual.scoring_method\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        0
+      ],
+      "id": "589e73e5-e3e6-4d5d-928b-61047a36823b",
+      "name": "Validate Test Results"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst results = $input.all().map(item => item.json);\n\nconst totalTests = results.length;\n\nconst passedTests = results.filter(\n  result => result.test_status === \"PASS\"\n).length;\n\nconst failedTests = results.filter(\n  result => result.test_status === \"FAIL\"\n).length;\n\nconst totalAssertions = results.reduce(\n  (sum, result) => sum + result.total_assertions, 0\n);\n\nconst passedAssertions = results.reduce(\n  (sum, result) => sum + result.passed_assertions, 0\n);\n\nconst failedAssertions = results.reduce(\n  (sum, result) => sum + result.failed_assertions, 0\n);\n\nconst testPassRate = totalTests > 0\n  ? Math.round((passedTests / totalTests) * 10000) / 100\n  : 0;\n\nconst assertionPassRate = totalAssertions > 0\n  ? Math.round((passedAssertions / totalAssertions) * 10000) / 100\n  : 0;\n\nconst failedTestDetails = results\n  .filter(result => result.test_status === \"FAIL\")\n  .map(result => ({\n    test_id: result.test_id,\n    description: result.description,\n    failed_assertions: result.assertions.filter(\n      assertion => !assertion.passed\n    )\n  }));\n\nconst expectedTestCount = 8;\nconst expectedAssertionCount = 32;\n\nconst qualityGatePassed =\n  totalTests === expectedTestCount &&\n  totalAssertions === expectedAssertionCount &&\n  passedTests === totalTests &&\n  passedAssertions === totalAssertions &&\n  failedTests === 0 &&\n  failedAssertions === 0;\n\nreturn [{\n  json: {\n    report_name: \"FlowPilot Business Rules QA Report\",\n    test_suite: \"Boundary Value Analysis\",\n    execution_timestamp: new Date().toISOString(),\n    scoring_model_version: \"1.2\",\n    overall_status: qualityGatePassed ? \"PASS\" : \"FAIL\",\n    expected_tests: expectedTestCount,\n    total_tests: totalTests,\n    passed_tests: passedTests,\n    failed_tests: failedTests,\n    test_pass_rate: testPassRate,\n    expected_assertions: expectedAssertionCount,\n    total_assertions: totalAssertions,\n    passed_assertions: passedAssertions,\n    failed_assertions: failedAssertions,\n    assertion_pass_rate: assertionPassRate,\n    failed_test_details: failedTestDetails,\n    test_results: results\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        0
+      ],
+      "id": "6e782c31-866e-43e4-b8fb-938d78f5d07f",
+      "name": "Test Summary"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Generate Test Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Test Cases": {
+      "main": [
+        [
+          {
+            "node": "Lead Scoring Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Scoring Engine": {
+      "main": [
+        [
+          {
+            "node": "Validate Test Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Test Results": {
+      "main": [
+        [
+          {
+            "node": "Test Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": []
+}
