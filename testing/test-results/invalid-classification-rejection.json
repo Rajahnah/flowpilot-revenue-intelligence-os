@@ -1,0 +1,21 @@
+{
+  "errorMessage": "Missing or invalid AI assessment. [line 55]",
+  "errorDetails": {},
+  "n8nDetails": {
+    "n8nVersion": "2.11.3 (Self Hosted)",
+    "binaryDataMode": "filesystem",
+    "stackTrace": [
+      "Error: Missing or invalid AI assessment.",
+      "    at VmCodeWrapper (evalmachine.<anonymous>:55:9)",
+      "    at evalmachine.<anonymous>:177:2",
+      "    at Script.runInContext (node:vm:149:12)",
+      "    at runInContext (node:vm:301:6)",
+      "    at result (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+task-runner@file+packages+@n8n+task-runner_@opentelemetry+api@1.9.0_@opentelemetry_abc4e288c7f66f0b9b114d073d3c169d/node_modules/@n8n/task-runner/dist/js-task-runner/js-task-runner.js:262:65)",
+      "    at new Promise (<anonymous>)",
+      "    at JsTaskRunner.runForEachItem (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+task-runner@file+packages+@n8n+task-runner_@opentelemetry+api@1.9.0_@opentelemetry_abc4e288c7f66f0b9b114d073d3c169d/node_modules/@n8n/task-runner/dist/js-task-runner/js-task-runner.js:255:38)",
+      "    at JsTaskRunner.executeTask (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+task-runner@file+packages+@n8n+task-runner_@opentelemetry+api@1.9.0_@opentelemetry_abc4e288c7f66f0b9b114d073d3c169d/node_modules/@n8n/task-runner/dist/js-task-runner/js-task-runner.js:145:26)",
+      "    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)",
+      "    at async Object.waitingForSettings (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+task-runner@file+packages+@n8n+task-runner_@opentelemetry+api@1.9.0_@opentelemetry_abc4e288c7f66f0b9b114d073d3c169d/node_modules/@n8n/task-runner/dist/task-runner.js:267:17)"
+    ]
+  }
+}
