@@ -1,0 +1,365 @@
+{
+  "name": "FlowPilot - Routing Test Lab",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5a499894-0247-498d-a8ca-d07698165ddd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst testCases = [\n  [\"001\", \"Minimum score\", 0, \"potential\", \"low\", \"Low\"],\n  [\"002\", \"Below medium threshold\", 49, \"potential\", \"low\", \"Low\"],\n  [\"003\", \"Exact medium threshold\", 50, \"qualified\", \"medium\", \"Medium\"],\n  [\"004\", \"Below high threshold\", 79, \"qualified\", \"medium\", \"Medium\"],\n  [\"005\", \"Exact high threshold\", 80, \"qualified\", \"high\", \"High\"],\n  [\"006\", \"Maximum score\", 100, \"qualified\", \"high\", \"High\"],\n  [\"007\", \"Partial alignment override\", 85, \"potential\", \"unknown\", \"Manual\"],\n  [\"008\", \"Unqualified lead override\", 70, \"unqualified\", \"unknown\", \"Manual\"],\n  [\"009\", \"Unknown assessment\", 0, \"unknown\", \"unknown\", \"Manual\"],\n  [\"010\", \"Negative score\", -1, \"potential\", \"low\", \"Manual\"],\n  [\"011\", \"Above maximum score\", 101, \"qualified\", \"high\", \"Manual\"],\n  [\"012\", \"Decimal score\", 80.5, \"qualified\", \"high\", \"Manual\"],\n  [\"013\", \"String score\", \"80\", \"qualified\", \"high\", \"Manual\"],\n  [\"014\", \"Null score\", null, \"qualified\", \"high\", \"Manual\"],\n  [\"015\", \"Conflicting priority\", 90, \"qualified\", \"low\", \"Manual\"],\n  [\"016\", \"Conflicting qualification\", 90, \"unqualified\", \"high\", \"Manual\"]\n];\n\nreturn testCases.map(([id, description, score, status, priority, route]) => ({\n  json: {\n    test_id: \"FP-RT-\" + id,\n    description: description,\n    lead_score: score,\n    qualification_status: status,\n    priority: priority,\n    expected_route: route\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8b5855c8-6db0-4818-81ef-28751a942685",
+      "name": "Generate Routing Test Cases"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cd37e105-e016-4cfa-8f2c-6ecf6d4b16fb",
+                    "leftValue": "={{ Number.isInteger($json.lead_score) && $json.lead_score >= 80 && $json.lead_score <= 100 && $json.qualification_status === 'qualified' && $json.priority === 'high' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "High Priority - Sales"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d87258a4-2103-4d84-a8b7-6a9e7c291762",
+                    "leftValue": "={{ Number.isInteger($json.lead_score) && $json.lead_score >= 50 && $json.lead_score < 80 && ['qualified', 'potential'].includes($json.qualification_status) && $json.priority === 'medium' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Medium Priority - Qualification"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a05bc3f3-b284-4059-90c2-a398c2580fe8",
+                    "leftValue": "={{ Number.isInteger($json.lead_score) && $json.lead_score >= 0 && $json.lead_score < 50 && $json.qualification_status === 'potential' && $json.priority === 'low' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Low Priority - Nurture"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Exception - Manual Review"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        -32
+      ],
+      "id": "3c37caf0-7169-428c-82bf-a1f8689a836b",
+      "name": "Route Lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aba4301f-7544-47d9-b997-f2ea5c04cd16",
+              "name": "actual_route",
+              "value": "High",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        -368
+      ],
+      "id": "ede39f84-16e8-470e-b3aa-e15122808ccb",
+      "name": "Record High Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2af5bdc-67ba-48e7-a2f9-cfbaff40377c",
+              "name": "actual_route",
+              "value": "Medium",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        -208
+      ],
+      "id": "695d6944-fd57-4bce-85a5-73a36fef4b2e",
+      "name": "Record Medium Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cb58e7b2-e51d-4ec3-b8a7-14649c67ed37",
+              "name": "actual_route",
+              "value": "Low",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        848,
+        -32
+      ],
+      "id": "48bddfb0-9b57-4edb-9271-4297a056e958",
+      "name": "Record Low Route"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "92f14a0e-4400-4e89-95b4-1dab9acc78c1",
+              "name": "actual_route",
+              "value": "Manual",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        128
+      ],
+      "id": "cc748ed0-0df2-46d0-a427-04c11f76602d",
+      "name": "Record Manual Route"
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1296,
+        -176
+      ],
+      "id": "7ab8d78f-a99d-49c9-8d3f-3c2546536398",
+      "name": "Consolidate Routing Results"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst results = $input.all().map(item => item.json);\n\n// 1. Establish the expected test population\nconst expectedIds = Array.from(\n  { length: 16 },\n  (_, i) => `FP-RT-${String(i + 1).padStart(3, \"0\")}`\n);\n\nconst expectedDistribution = {\n  High: 2,\n  Medium: 2,\n  Low: 2,\n  Manual: 10\n};\n\n// 2. Reconcile test record identities\nconst actualIds = results.map(result => result.test_id);\n\nconst missingIds = expectedIds.filter(\n  id => !actualIds.includes(id)\n);\n\nconst unexpectedIds = [...new Set(\n  actualIds.filter(id => !expectedIds.includes(id))\n)];\n\nconst duplicateIds = [...new Set(\n  actualIds.filter(\n    (id, index) => actualIds.indexOf(id) !== index\n  )\n)];\n\n// 3. Validate individual routing decisions\nconst testResults = results.map(result => {\n  const validRoute = Object.prototype.hasOwnProperty.call(\n    expectedDistribution,\n    result.actual_route\n  );\n\n  const routeMatches =\n    result.actual_route === result.expected_route;\n\n  const passed =\n    validRoute &&\n    routeMatches &&\n    expectedIds.includes(result.test_id);\n\n  return {\n    test_id: result.test_id,\n    description: result.description,\n    lead_score: result.lead_score,\n    qualification_status: result.qualification_status,\n    priority: result.priority,\n    expected_route: result.expected_route,\n    actual_route: result.actual_route ?? null,\n    test_status: passed ? \"PASS\" : \"FAIL\"\n  };\n});\n\n// 4. Calculate routing distribution\nconst actualDistribution = {\n  High: 0,\n  Medium: 0,\n  Low: 0,\n  Manual: 0\n};\n\nfor (const result of results) {\n  if (Object.prototype.hasOwnProperty.call(\n    actualDistribution,\n    result.actual_route\n  )) {\n    actualDistribution[result.actual_route]++;\n  }\n}\n\nconst distributionMatches = Object.keys(\n  expectedDistribution\n).every(\n  route =>\n    actualDistribution[route] ===\n    expectedDistribution[route]\n);\n\n// 5. Calculate performance metrics\nconst totalTests = testResults.length;\n\nconst passedTests = testResults.filter(\n  result => result.test_status === \"PASS\"\n).length;\n\nconst failedTests = testResults.filter(\n  result => result.test_status === \"FAIL\"\n).length;\n\nconst testPassRate = totalTests > 0\n  ? Math.round((passedTests / totalTests) * 10000) / 100\n  : 0;\n\n// 6. Establish quality gate controls\nconst qualityChecks = {\n  record_count_matches: totalTests === expectedIds.length,\n  no_missing_records: missingIds.length === 0,\n  no_duplicate_records: duplicateIds.length === 0,\n  no_unexpected_records: unexpectedIds.length === 0,\n  all_routing_decisions_correct:\n    passedTests === expectedIds.length && failedTests === 0,\n  routing_distribution_matches: distributionMatches\n};\n\nconst qualityGatePassed = Object.values(\n  qualityChecks\n).every(check => check === true);\n\n// 7. Generate consolidated QA report\nreturn [{\n  json: {\n    report_name: \"FlowPilot Routing QA Report\",\n    test_suite: \"Routing Boundary and Exception Analysis\",\n    execution_timestamp: new Date().toISOString(),\n    workflow_version: \"1.2\",\n    overall_status: qualityGatePassed ? \"PASS\" : \"FAIL\",\n    expected_tests: expectedIds.length,\n    total_tests: totalTests,\n    passed_tests: passedTests,\n    failed_tests: failedTests,\n    test_pass_rate: testPassRate,\n    missing_test_ids: missingIds,\n    duplicate_test_ids: duplicateIds,\n    unexpected_test_ids: unexpectedIds,\n    expected_distribution: expectedDistribution,\n    actual_distribution: actualDistribution,\n    quality_checks: qualityChecks,\n    failed_test_details: testResults.filter(\n      result => result.test_status === \"FAIL\"\n    ),\n    test_results: testResults\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        -144
+      ],
+      "id": "d3eba684-d369-4f35-a86d-f4c520aa5957",
+      "name": "Validate Routing Results"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Generate Routing Test Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Routing Test Cases": {
+      "main": [
+        [
+          {
+            "node": "Route Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Lead": {
+      "main": [
+        [
+          {
+            "node": "Record High Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Medium Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Low Route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Manual Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record High Route": {
+      "main": [
+        [
+          {
+            "node": "Consolidate Routing Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Medium Route": {
+      "main": [
+        [
+          {
+            "node": "Consolidate Routing Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Record Low Route": {
+      "main": [
+        [
+          {
+            "node": "Consolidate Routing Results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Record Manual Route": {
+      "main": [
+        [
+          {
+            "node": "Consolidate Routing Results",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Consolidate Routing Results": {
+      "main": [
+        [
+          {
+            "node": "Validate Routing Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": []
+}
