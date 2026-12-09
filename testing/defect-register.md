@@ -61,8 +61,10 @@ Severity assignments represent qualitative portfolio assessments rather than for
 | Under Investigation | Root cause or corrective action remains under evaluation |
 | Remediated | Corrective action implemented |
 | Closed | Corrective action validated through applicable retesting |
+| Closed — Scoped | Corrective action validated for the defined test population, with broader residual risk remaining |
 | Blocked | Further investigation or validation depends on an unavailable resource |
-| Monitoring Required | Mitigation implemented but sustained effectiveness remains unverified |
+| Pending | Required investigation or validation has not yet been completed |
+| Monitoring Required | Mitigation implemented or successful subsequent behavior observed, but sustained effectiveness or root cause remains unverified |
 | Deferred | Resolution or enhancement assigned to future development |
 
 ## 6. Defect Register Summary
@@ -467,7 +469,7 @@ External service incidents are recorded separately from application defects beca
 | Incident ID | Description | Affected Component | Status |
 |---|---|---|---|
 | FP-INC-001 | Temporary AI service unavailability | AI Lead Assessment / Gemini | Monitoring Required |
-| FP-INC-002 | AI provider request-limit or availability error | AI Lead Assessment / Gemini | Blocked |
+| FP-INC-002 | AI provider request-limit error; underlying cause unconfirmed | AI Lead Assessment / Gemini | Blocked |
 
 ### 8.1 FP-INC-001 — Temporary AI Service Unavailability
 
@@ -775,9 +777,9 @@ No production defect management performance measurements are claimed.
 
 ## 16. Supporting Evidence
 
-### Technical Documentation
+### Business and Technical Documentation
 
-- [Business Requirements](../docs/business-requirements.md)
+- [Business Requirements Document](../docs/business-requirements.md)
 - [System Architecture](../docs/system-architecture.md)
 - [Data Dictionary](../docs/data-dictionary.md)
 - [Business Rules Specification](../docs/business-rules.md)
@@ -786,18 +788,40 @@ No production defect management performance measurements are claimed.
 ### Quality Assurance Documentation
 
 - [Test Case Matrix](test-case-matrix.md)
+
+### Structured Validation Evidence
+
 - [Business Rules QA Report](test-results/business-rules-qa-report-v1.2.json)
 - [Routing QA Report](test-results/routing-qa-report-v1.2.json)
 - [Invalid Classification Rejection](test-results/invalid-classification-rejection.json)
 
-### Implementation Evidence
+### Primary Workflow Implementation
 
 - [FlowPilot V1.1 Workflow](../workflows/flowpilot-v1.1.json)
 - [FlowPilot V1.2 Workflow](../workflows/flowpilot-v1.2.json)
-- [Business Rules Test Lab](business-rules-test-lab.json)
-- [Routing Test Lab](routing-test-lab.json)
-- [Invalid Classification Test Lab](invalid-classification-test-lab.json)
-- [Architecture and Testing Screenshots](../assets/screenshots/architecture/)
+
+### Quality Assurance Workflows
+
+- [Business Rules Test Lab](../workflows/business-rules-test-lab.json)
+- [Routing Test Lab](../workflows/routing-test-lab.json)
+- [Invalid Classification Test Lab](../workflows/invalid-classification-test-lab.json)
+
+### Visual Implementation and Validation Evidence
+
+- [AI Assessment Prompt](../assets/screenshots/architecture/02-ai-assessment-prompt.png)
+- [Scoring Engine Validation](../assets/screenshots/architecture/08-scoring-engine-validation.png)
+- [Scoring Classification Validation](../assets/screenshots/architecture/08b-scoring-classification-validation.png)
+- [Business Rules QA Results](../assets/screenshots/architecture/12-business-rules-qa-results.png)
+- [Routing Test Lab Architecture](../assets/screenshots/architecture/13-routing-test-lab.webp.png)
+- [Routing QA Results](../assets/screenshots/architecture/14-routing-qa-results.png)
+- [Invalid Classification Rejection Evidence](../assets/screenshots/architecture/16-invalid-classification-rejection.png)
+- [Complete Visual Evidence Library](../assets/screenshots/architecture/)
+
+### Project Navigation
+
+- [Quality Assurance Index](README.md)
+- [Documentation Index](../docs/README.md)
+- [Main Project Overview](../README.md)
 
 ## 17. Document Summary
 
