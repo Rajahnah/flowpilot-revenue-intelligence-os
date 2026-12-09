@@ -383,8 +383,10 @@ Recorded validation:
 flowchart TD
     A[Manual Trigger] --> B[Generate Test Cases]
     B --> C[Lead Scoring Engine]
-    C --> D[Expected Validation Rejection]
+    C -.-> D[Expected Validation Rejection]
 ```
+
+The dashed connection represents the expected execution outcome rather than an additional workflow component.
 
 Purpose:
 
@@ -409,8 +411,7 @@ The published workflow preserves the final configured fixture, FP-IC-004, rather
 | Test Data | Synthetic lead records |
 | Deployment Status | Development prototype |
 
-Public workflow exports exclude environment-specific identifiers and credential references where applicable.
-
+Public workflow exports are intended to exclude sensitive credentials and environment-specific identifiers. Final verification of the published files remains part of the repository security review.
 The published workflow files are implementation evidence rather than independently certified production deployment packages.
 
 ## 16. Version Evolution
@@ -452,6 +453,13 @@ Roadmap items represent proposed enhancements rather than completed functionalit
 
 ## 19. Supporting Implementation Evidence
 
+### Business and Technical Documentation
+
+- [Business Requirements Document](business-requirements.md)
+- [Data Dictionary](data-dictionary.md)
+- [Business Rules Specification](business-rules.md)
+- [AI Governance and Risk Controls](ai-governance.md)
+
 ### Workflow Source
 
 - [FlowPilot V1.1](../workflows/flowpilot-v1.1.json)
@@ -459,9 +467,14 @@ Roadmap items represent proposed enhancements rather than completed functionalit
 
 ### Quality Assurance Workflows
 
-- [Business Rules Test Lab](../testing/business-rules-test-lab.json)
-- [Routing Test Lab](../testing/routing-test-lab.json)
-- [Invalid Classification Test Lab](../testing/invalid-classification-test-lab.json)
+- [Business Rules Test Lab](../workflows/business-rules-test-lab.json)
+- [Routing Test Lab](../workflows/routing-test-lab.json)
+- [Invalid Classification Test Lab](../workflows/invalid-classification-test-lab.json)
+
+### Quality Assurance Documentation
+
+- [Test Case Matrix](../testing/test-case-matrix.md)
+- [Defect Register](../testing/defect-register.md)
 
 ### Quality Assurance Results
 
@@ -471,7 +484,18 @@ Roadmap items represent proposed enhancements rather than completed functionalit
 
 ### Visual Evidence
 
-- [Architecture and Testing Screenshots](../assets/screenshots/architecture/)
+![FlowPilot V1.2 Workflow Architecture](../assets/screenshots/architecture/01-flowpilot-v1.2-architecture.png)
+
+- [AI Assessment Configuration](../assets/screenshots/architecture/03-ai-assessment-configuration.png)
+- [Lead Scoring Engine Validation](../assets/screenshots/architecture/08-scoring-engine-validation.png)
+- [Routing Business Rules](../assets/screenshots/architecture/10a-routing-business-rules.png)
+- [Routing Test Lab](../assets/screenshots/architecture/13-routing-test-lab.webp.png)
+- [Complete Architecture and Testing Screenshot Library](../assets/screenshots/architecture/)
+
+### Project Navigation
+
+- [Documentation Index](README.md)
+- [Main Project Overview](../README.md)
 
 ## 20. Architecture Summary
 
