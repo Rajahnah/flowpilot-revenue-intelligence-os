@@ -166,24 +166,23 @@ Future versions will extend these capabilities into CRM integration, persistent 
 ### Logical System Architecture
 
 ```mermaid
-flowchart TD
-    A["Customer Lead Intake"] --> B["Webhook"]
-    B --> C["Extract Customer Data"]
-    C --> D{"Validate Lead"}
-    D -->|Invalid| E["Handle Invalid Lead"]
-    D -->|Valid| F["Normalize Lead"]
-    F --> G["AI Lead Assessment"]
-    H["Google Gemini"] -.-> G
-    I["Structured Output Parser"] -.-> G
-    G --> J["Deterministic Scoring Engine"]
-    J --> K["Prepare Lead Record"]
-    K --> L{"Route Lead"}
-    L --> M["High Priority - Sales"]
-    L --> N["Medium Priority - Qualification"]
-    L --> O["Low Priority - Nurture"]
-    L --> P["Exception - Manual Review"]
+graph TD
+    A[Customer Lead Intake] --> B[Webhook]
+    B --> C[Extract Customer Data]
+    C --> D{Validate Lead}
+    D -->|Invalid| E[Handle Invalid Lead]
+    D -->|Valid| F[Normalize Lead]
+    F --> G[AI Lead Assessment]
+    H[Google Gemini] -.-> G
+    I[Structured Output Parser] -.-> G
+    G --> J[Deterministic Scoring Engine]
+    J --> K[Prepare Lead Record]
+    K --> L{Route Lead}
+    L --> M[High Priority - Sales]
+    L --> N[Medium Priority - Qualification]
+    L --> O[Low Priority - Nurture]
+    L --> P[Exception - Manual Review]
 ```
-
 The architecture separates probabilistic AI interpretation from deterministic business decision-making.
 
 AI identifies and classifies business evidence. Explicit business rules determine scores, qualification status, priority, and routing destinations.
