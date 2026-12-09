@@ -15,7 +15,74 @@ FlowPilot Revenue Intelligence OS is a business systems and intelligent automati
 The current implementation transforms unstructured customer inquiries into structured business assessments, measurable lead scores, qualification decisions, and prioritized routing destinations.
 
 The project emphasizes decision integrity, operational efficiency, data governance, system reliability, and measurable quality assurance.
+## Explore the Project
 
+FlowPilot includes implementation files, business and technical documentation, visual evidence, and structured quality assurance results.
+
+### Project at a Glance
+
+| Deliverable | Recorded Result |
+|---|---:|
+| Component test scenarios passed | 28/28 |
+| Automated scoring assertions passed | 32/32 |
+| Routing quality controls passed | 6/6 |
+| Prompt classification regression scenarios passed | 5/5 |
+| Functional scenarios completed | 8/10 |
+| Standardized lead record fields | 24 |
+| Logical routing destinations | 4 |
+| Isolated testing environments | 3 |
+| Core technical documents | 7 |
+| Workflow source exports | 5 |
+| Visual evidence files | 26 |
+
+These results reflect defined development and synthetic testing scenarios. Test populations overlap and should not be combined into a single aggregate pass count.
+
+### Business and Technical Documentation
+
+| Document | Demonstrated Capability |
+|---|---|
+| [Business Requirements Document](docs/business-requirements.md) | Requirements analysis, functional specifications, scope definition, and acceptance criteria |
+| [System Architecture](docs/system-architecture.md) | Systems design, workflow orchestration, component relationships, and data flows |
+| [Data Dictionary](docs/data-dictionary.md) | Data modeling, structured data contracts, field definitions, and standardization |
+| [Business Rules Specification](docs/business-rules.md) | Decision modeling, scoring logic, qualification criteria, and routing eligibility |
+| [AI Governance and Risk Controls](docs/ai-governance.md) | Responsible AI implementation, defensive controls, risk assessment, and governance |
+| [Test Case Matrix](testing/test-case-matrix.md) | Test design, requirements traceability, boundary analysis, and validation |
+| [Defect Register](testing/defect-register.md) | Defect investigation, incident management, corrective actions, and regression testing |
+
+### Workflow Implementation
+
+| Workflow | Purpose |
+|---|---|
+| [FlowPilot V1.2](workflows/flowpilot-v1.2.json) | Current hybrid AI and deterministic decision architecture |
+| [FlowPilot V1.1](workflows/flowpilot-v1.1.json) | Archived automation and AI qualification baseline |
+| [Business Rules Test Lab](workflows/business-rules-test-lab.json) | Automated scoring and business decision validation |
+| [Routing Test Lab](workflows/routing-test-lab.json) | Routing boundaries, exception handling, and record reconciliation |
+| [Invalid Classification Test Lab](workflows/invalid-classification-test-lab.json) | Defensive assessment validation and expected rejection testing |
+
+### Quality Assurance Evidence
+
+| Evidence | Recorded Outcome |
+|---|---|
+| [Business Rules QA Report](testing/test-results/business-rules-qa-report-v1.2.json) | 8/8 scenarios and 32/32 assertions passed |
+| [Routing QA Report](testing/test-results/routing-qa-report-v1.2.json) | 16/16 scenarios and 6/6 quality controls passed |
+| [Invalid Classification Rejection](testing/test-results/invalid-classification-rejection.json) | Archived expected rejection evidence for FP-IC-004 |
+
+The invalid classification test history includes four individually executed negative scenarios. The published workflow and structured rejection report preserve the final configured scenario.
+
+### Selected Visual Evidence
+
+- [FlowPilot V1.2 Architecture](assets/screenshots/architecture/01-flowpilot-v1.2-architecture.png)
+- [AI Assessment Prompt](assets/screenshots/architecture/02-ai-assessment-prompt.png)
+- [AI Assessment Configuration](assets/screenshots/architecture/03-ai-assessment-configuration.png)
+- [Weighted Lead Scoring Model](assets/screenshots/architecture/06-lead-scoring-weights.png)
+- [Routing Business Rules](assets/screenshots/architecture/10a-routing-business-rules.png)
+- [Business Rules QA Results](assets/screenshots/architecture/12-business-rules-qa-results.png)
+- [Routing QA Results](assets/screenshots/architecture/14-routing-qa-results.png)
+- [Invalid Classification Rejection](assets/screenshots/architecture/16-invalid-classification-rejection.png)
+
+[Browse the complete visual evidence library](assets/screenshots/architecture/)
+
+---
 ## 2. Business Problem
 
 Marketing, Sales, and Customer Success teams frequently operate across disconnected systems, resulting in:
