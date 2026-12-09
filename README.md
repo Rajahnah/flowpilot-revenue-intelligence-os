@@ -1,4 +1,3 @@
-
 # FlowPilot Revenue Intelligence OS
 
 ### AI-Enabled Business Systems | Revenue Operations | Decision Analytics | Intelligent Automation
@@ -15,9 +14,6 @@ FlowPilot Revenue Intelligence OS is a business systems and intelligent automati
 The current implementation transforms unstructured customer inquiries into structured business assessments, measurable lead scores, qualification decisions, and prioritized routing destinations.
 
 The project emphasizes decision integrity, operational efficiency, data governance, system reliability, and measurable quality assurance.
-## Explore the Project
-
-FlowPilot includes implementation files, business and technical documentation, visual evidence, and structured quality assurance results.
 
 ### Project at a Glance
 
@@ -33,9 +29,20 @@ FlowPilot includes implementation files, business and technical documentation, v
 | Isolated testing environments | 3 |
 | Core technical documents | 7 |
 | Workflow source exports | 5 |
+| Structured QA reports | 3 |
 | Visual evidence files | 26 |
 
 These results reflect defined development and synthetic testing scenarios. Test populations overlap and should not be combined into a single aggregate pass count.
+
+### Explore the Project
+
+- [Business and Technical Documentation](#business-and-technical-documentation)
+- [Workflow Implementation](#workflow-implementation)
+- [Quality Assurance Evidence](#quality-assurance-evidence)
+- [Visual Evidence](#visual-evidence)
+- [System Architecture](#5-system-architecture)
+- [Verified Test Results](#10-verified-test-results)
+- [Development Roadmap](#13-development-roadmap)
 
 ### Business and Technical Documentation
 
@@ -67,22 +74,31 @@ These results reflect defined development and synthetic testing scenarios. Test 
 | [Routing QA Report](testing/test-results/routing-qa-report-v1.2.json) | 16/16 scenarios and 6/6 quality controls passed |
 | [Invalid Classification Rejection](testing/test-results/invalid-classification-rejection.json) | Archived expected rejection evidence for FP-IC-004 |
 
-The invalid classification test history includes four individually executed negative scenarios. The published workflow and structured rejection report preserve the final configured scenario.
+The invalid classification test history includes four individually executed negative scenarios. The published test workflow and structured rejection report preserve the final configured scenario.
 
-### Selected Visual Evidence
+### Visual Evidence
 
 - [FlowPilot V1.2 Architecture](assets/screenshots/architecture/01-flowpilot-v1.2-architecture.png)
 - [AI Assessment Prompt](assets/screenshots/architecture/02-ai-assessment-prompt.png)
 - [AI Assessment Configuration](assets/screenshots/architecture/03-ai-assessment-configuration.png)
 - [Weighted Lead Scoring Model](assets/screenshots/architecture/06-lead-scoring-weights.png)
+- [Service Alignment Scoring](assets/screenshots/architecture/07a-lead-scoring-service-alignment.webp.png)
+- [Scoring Business Rules](assets/screenshots/architecture/07b-scoring-business-rules.png)
+- [Scoring Engine Validation](assets/screenshots/architecture/08-scoring-engine-validation.png)
+- [Lead Qualification Logic](assets/screenshots/architecture/09a-lead-qualification-logic.png)
+- [Lead Priority Logic](assets/screenshots/architecture/09b-lead-priority-logic.png)
+- [Assessment Completeness](assets/screenshots/architecture/09c-assessment-completeness-output.png)
 - [Routing Business Rules](assets/screenshots/architecture/10a-routing-business-rules.png)
+- [Routing Exception Handling](assets/screenshots/architecture/10c-routing-exception-handling.png)
 - [Business Rules QA Results](assets/screenshots/architecture/12-business-rules-qa-results.png)
+- [Routing Test Lab](assets/screenshots/architecture/13-routing-test-lab.webp.png)
 - [Routing QA Results](assets/screenshots/architecture/14-routing-qa-results.png)
 - [Invalid Classification Rejection](assets/screenshots/architecture/16-invalid-classification-rejection.png)
 
 [Browse the complete visual evidence library](assets/screenshots/architecture/)
 
 ---
+
 ## 2. Business Problem
 
 Marketing, Sales, and Customer Success teams frequently operate across disconnected systems, resulting in:
@@ -97,6 +113,8 @@ Marketing, Sales, and Customer Success teams frequently operate across disconnec
 - Insufficient quality controls for AI-generated outputs
 
 These challenges create operational friction and potentially reduce revenue opportunities.
+
+---
 
 ## 3. Proposed Solution
 
@@ -113,10 +131,12 @@ The current V1.2 implementation supports:
 - Assessment completeness measurement
 - Standardized lead record preparation
 - Intelligent lead segmentation and routing
-- Automated quality assurance reporting
+- Automated quality assurance reporting through isolated test workflows
 - Defensive validation and exception handling
 
 Future versions will extend these capabilities into CRM integration, persistent data storage, lead enrichment, and revenue analytics.
+
+---
 
 ## 4. Technology Stack
 
@@ -131,32 +151,74 @@ Future versions will extend these capabilities into CRM integration, persistent 
 | JSON | Structured data exchange |
 | JSON Schema | AI output standardization |
 | PowerShell | API testing and synthetic test execution |
-| GitHub | Project documentation and portfolio management |
+| GitHub | Version control, project documentation, and portfolio management |
+
+---
 
 ## 5. System Architecture
 
+### Implemented V1.2 Workflow
+
+![FlowPilot V1.2 workflow architecture](assets/screenshots/architecture/01-flowpilot-v1.2-architecture.png)
+
+*Actual n8n development workflow showing lead intake, validation, AI assessment, deterministic scoring, record preparation, and routing.*
+
+### Logical System Architecture
+
 ```mermaid
 flowchart TD
-    A[Customer Lead Intake] --> B[Webhook]
-    B --> C[Extract Customer Data]
-    C --> D{Validate Lead}
-    D -->|Invalid| E[Handle Invalid Lead]
-    D -->|Valid| F[Normalize Lead]
-    F --> G[AI Lead Assessment]
-    H[Google Gemini] -.-> G
-    I[Structured Output Parser] -.-> G
-    G --> J[Deterministic Scoring Engine]
-    J --> K[Prepare Lead Record]
-    K --> L{Route Lead}
-    L --> M[High Priority - Sales]
-    L --> N[Medium Priority - Qualification]
-    L --> O[Low Priority - Nurture]
-    L --> P[Exception - Manual Review]
+    A["Customer Lead Intake"] --> B["Webhook"]
+    B --> C["Extract Customer Data"]
+    C --> D{"Validate Lead"}
+    D -->|Invalid| E["Handle Invalid Lead"]
+    D -->|Valid| F["Normalize Lead"]
+    F --> G["AI Lead Assessment"]
+    H["Google Gemini"] -.-> G
+    I["Structured Output Parser"] -.-> G
+    G --> J["Deterministic Scoring Engine"]
+    J --> K["Prepare Lead Record"]
+    K --> L{"Route Lead"}
+    L --> M["High Priority - Sales"]
+    L --> N["Medium Priority - Qualification"]
+    L --> O["Low Priority - Nurture"]
+    L --> P["Exception - Manual Review"]
 ```
 
 The architecture separates probabilistic AI interpretation from deterministic business decision-making.
 
 AI identifies and classifies business evidence. Explicit business rules determine scores, qualification status, priority, and routing destinations.
+
+### Architectural Design Principles
+
+- Separation of AI interpretation and business decision logic
+- Structured communication between workflow components
+- Explicit validation before downstream processing
+- Modular workflow design
+- Traceable scoring and qualification decisions
+- Defensive rejection of invalid assessments
+- Logical exception routing for human review
+- Independent component testing
+
+### Version Evolution
+
+| Capability | V1.1 | V1.2 |
+|---|---|---|
+| Webhook intake | Implemented | Retained |
+| Input validation | Implemented | Retained |
+| AI assessment | AI-generated qualification | Structured evidence classification |
+| Lead scoring | AI-generated score | Deterministic weighted scoring |
+| Qualification | AI-generated decision | Explicit business rules |
+| Lead record | 15 fields | 24 fields |
+| Routing | Conditional routing | Conditional routing with deterministic upstream decisions |
+| Assessment completeness | Not implemented | Implemented |
+| Missing evidence identification | Not implemented | Implemented |
+| Isolated QA environments | Not established | Three test labs |
+
+**Supporting documentation:** [System Architecture](docs/system-architecture.md)
+
+**Implementation:** [V1.2 Workflow Source](workflows/flowpilot-v1.2.json)
+
+---
 
 ## 6. Business Decision Model
 
@@ -171,7 +233,22 @@ FlowPilot uses a weighted scoring model with five assessment dimensions.
 | Decision Authority | 10 | 10% |
 | **Total** | **100** | **100%** |
 
+### Scoring Model Implementation
+
+![Deterministic lead scoring weights](assets/screenshots/architecture/06-lead-scoring-weights.png)
+
 The scoring model incorporates eligibility overrides to prevent commercially attractive but unsuitable leads from automatically entering high-priority sales channels.
+
+### Business Eligibility Rules
+
+| Service Alignment | Qualification Treatment |
+|---|---|
+| Direct | Qualified when the score reaches 50; otherwise potential |
+| Partial | Potential |
+| None | Unqualified |
+| Unknown | Unknown |
+
+Service alignment is evaluated independently of budget, purchasing readiness, implementation urgency, company size, and decision authority.
 
 Additional decision outputs include:
 
@@ -182,10 +259,15 @@ Additional decision outputs include:
 - Assessment completeness
 - Recommended next action
 - Scoring model version
+- Scoring method
 
 Assessment completeness measures the proportion of known assessment dimensions. It does not represent AI confidence, predictive accuracy, or purchase probability.
 
 The scoring weights are defined business rules and have not yet been empirically calibrated against historical conversion data.
+
+**Supporting documentation:** [Business Rules Specification](docs/business-rules.md)
+
+---
 
 ## 7. Lead Segmentation and Routing
 
@@ -198,11 +280,26 @@ The scoring weights are defined business rules and have not yet been empirically
 
 Routing controls also address invalid score ranges, incorrect score types, conflicting classifications, and eligibility exceptions.
 
+Standard routing destinations require valid integer scores and compatible qualification and priority classifications.
+
+![FlowPilot routing business rules](assets/screenshots/architecture/10a-routing-business-rules.png)
+
 The four destinations are currently logical workflow outputs. External CRM actions and automated notifications are planned for future development.
+
+---
 
 ## 8. Data Management and Governance
 
 The system consolidates customer information, AI assessments, and deterministic scoring outputs into a standardized 24-field business record.
+
+### Data Record Structure
+
+| Data Category | Fields |
+|---|---:|
+| Customer and company information | 8 |
+| Structured AI assessment | 8 |
+| Deterministic scoring and decision outputs | 8 |
+| **Total** | **24** |
 
 Implemented data controls include:
 
@@ -215,10 +312,15 @@ Implemented data controls include:
 - Structural validation
 - Score range validation
 - Missing evidence identification
-- Record-level reconciliation
 - Exception routing
 
+Record-level reconciliation is implemented within the routing QA environment.
+
 The architecture distinguishes between unknown business information, confirmed negative evidence, and invalid or missing required data.
+
+**Supporting documentation:** [Data Dictionary](docs/data-dictionary.md)
+
+---
 
 ## 9. Quality Assurance and Testing
 
@@ -238,6 +340,10 @@ Testing includes:
 - Controlled negative testing
 - Baseline restoration
 
+**Implementation:** [Business Rules Test Lab](workflows/business-rules-test-lab.json)
+
+**Results:** [Business Rules QA Report](testing/test-results/business-rules-qa-report-v1.2.json)
+
 ### Routing Test Lab
 
 Validates routing decisions, exception handling, and record integrity.
@@ -253,6 +359,12 @@ Testing includes:
 - Expected versus actual routing reconciliation
 - Multi-criteria quality gates
 
+![Routing Test Lab](assets/screenshots/architecture/13-routing-test-lab.webp.png)
+
+**Implementation:** [Routing Test Lab](workflows/routing-test-lab.json)
+
+**Results:** [Routing QA Report](testing/test-results/routing-qa-report-v1.2.json)
+
 ### Invalid Classification Test Lab
 
 Validates defensive rejection of malformed AI assessment data.
@@ -264,6 +376,22 @@ Testing includes:
 - Incorrect classification data types
 - Missing assessment objects
 
+These four negative scenarios were executed individually. Expected rejection was treated as successful defensive validation.
+
+The published workflow preserves the final configured test case, FP-IC-004.
+
+**Implementation:** [Invalid Classification Test Lab](workflows/invalid-classification-test-lab.json)
+
+**Results:** [Invalid Classification Rejection](testing/test-results/invalid-classification-rejection.json)
+
+### Testing Documentation
+
+- [Quality Assurance Overview](testing/README.md)
+- [Test Case Matrix](testing/test-case-matrix.md)
+- [Defect Register](testing/defect-register.md)
+
+---
+
 ## 10. Verified Test Results
 
 ### Component Testing
@@ -274,6 +402,50 @@ Testing includes:
 | Routing Boundary and Exception Analysis | 16/16 | 100% |
 | Invalid Classification Testing | 4/4 | 100% |
 | **Total** | **28/28** | **100%** |
+
+### Business Rules QA Results
+
+![Business Rules QA Results](assets/screenshots/architecture/12-business-rules-qa-results.png)
+
+| Metric | Result |
+|---|---:|
+| Test scenarios passed | 8/8 |
+| Automated assertions passed | 32/32 |
+| Failed assertions | 0 |
+| Test pass rate | 100% |
+
+The scoring test harness was also evaluated through a controlled negative test. An intentionally incorrect expected result produced a failed assertion. The original expectation was restored and the baseline returned to a passing state.
+
+### Routing QA Results
+
+![Routing QA Results](assets/screenshots/architecture/14-routing-qa-results.png)
+
+| Routing Destination | Expected | Actual |
+|---|---:|---:|
+| High Priority - Sales | 2 | 2 |
+| Medium Priority - Qualification | 2 | 2 |
+| Low Priority - Nurture | 2 | 2 |
+| Exception - Manual Review | 10 | 10 |
+| **Total** | **16** | **16** |
+
+### Routing Quality Controls
+
+| Quality Control | Recorded Result |
+|---|---|
+| Record count matches | Passed |
+| No missing records | Passed |
+| No duplicate records | Passed |
+| No unexpected records | Passed |
+| All routing decisions correct | Passed |
+| Routing distribution matches | Passed |
+
+### Invalid Classification Rejection
+
+![Expected invalid assessment rejection](assets/screenshots/architecture/16-invalid-classification-rejection.png)
+
+The scoring engine rejected a missing AI assessment object before producing a lead score or routing decision.
+
+This represents an expected defensive rejection rather than an unexpected system failure.
 
 ### Additional Quality Metrics
 
@@ -288,13 +460,19 @@ Testing includes:
 | Unexpected routing test records | 0 |
 | Functional testing scenarios completed | 8/10 |
 
+The latest archived scoring and routing QA reports were generated on December 7, 2026.
+
 These results represent defined synthetic test scenarios and do not establish production-level reliability or exhaustive test coverage.
+
+The component tests, functional scenarios, regression scenarios, and individual assertions represent different testing populations and should not be added together as a single test count.
+
+---
 
 ## 11. AI Governance and Risk Management
 
 FlowPilot incorporates a hybrid AI architecture to reduce dependence on unrestricted AI-generated business decisions.
 
-Implemented safeguards include:
+### Implemented Safeguards
 
 - Separation of AI classification and business scoring
 - Evidence-based classification instructions
@@ -305,9 +483,27 @@ Implemented safeguards include:
 - Defensive input validation
 - Logical human-review destinations
 - Instructions for handling untrusted customer input
-- Bounded retry policies for external service failures
+- Retry configuration for external AI service failures
 
-Prompt injection resistance and repeated inquiry consistency evaluations remain in progress.
+### Governance Principles
+
+| Principle | Implementation |
+|---|---|
+| Decision transparency | Explicit scoring weights and business rules |
+| Data integrity | Validation, normalization, and structured output contracts |
+| Evidence-based classification | AI assessment instructions requiring available business evidence |
+| Uncertainty management | Unknown classifications and missing evidence identification |
+| Human oversight | Logical manual-review routing destination |
+| Defensive processing | Rejection of invalid assessment structures and classifications |
+| Accountability | Versioned workflows, QA evidence, and defect documentation |
+
+Prompt injection resistance and repeated inquiry consistency evaluations remain outstanding.
+
+The existence of prompt-level safeguards does not establish verified resistance to adversarial input.
+
+**Supporting documentation:** [AI Governance and Risk Controls](docs/ai-governance.md)
+
+---
 
 ## 12. Business Value
 
@@ -327,6 +523,21 @@ The system is designed to support the following potential business outcomes:
 
 These benefits represent intended business outcomes. Financial impact, time savings, and conversion improvements have not yet been measured in a production environment.
 
+### Proposed Future Performance Indicators
+
+- Lead qualification processing time
+- Manual review rate
+- Lead-to-opportunity conversion rate
+- Sales acceptance rate
+- Data completeness rate
+- Classification consistency
+- Workflow execution success rate
+- AI processing cost per lead
+
+These indicators are proposed measurement opportunities for future development, not current production results.
+
+---
+
 ## 13. Development Roadmap
 
 ### V1.1 - Automation Foundations
@@ -338,6 +549,7 @@ These benefits represent intended business outcomes. Financial impact, time savi
 - [x] Data normalization
 - [x] AI-powered lead qualification
 - [x] Initial conditional routing
+- [x] Archived baseline workflow export
 
 ### V1.2 - Intelligent Decision Architecture
 
@@ -351,22 +563,49 @@ These benefits represent intended business outcomes. Financial impact, time savi
 - [x] Automated routing test lab
 - [x] Invalid classification test lab
 - [x] Prompt refinement and regression testing
+- [x] Structured QA report archival
+- [x] Architecture and visual evidence archival
+- [x] Seven core technical documents
+- [x] Five workflow source exports published
+- [x] Main README evidence integration
 - [ ] Prompt injection resistance testing
 - [ ] Repeated inquiry consistency evaluation
-- [ ] Final technical documentation
-- [ ] Sanitized workflow exports
+- [ ] Final documentation and internal link verification
+- [ ] Published source and security review
 - [ ] Portfolio case study
 
-### V1.3 and Beyond - Proposed Expansion
+### V1.3 - CRM and Operational Integration
 
 - [ ] CRM integration
 - [ ] Persistent lead database
 - [ ] Automated sales notifications
-- [ ] Lead enrichment and research agents
+- [ ] Operational exception handling
+
+### V1.4 - Lead Intelligence and Enrichment
+
+- [ ] Lead enrichment workflows
+- [ ] Research agents
+- [ ] Additional commercial intelligence sources
+- [ ] Enrichment data validation
+
+### V1.5 - Revenue Analytics
+
 - [ ] SQL-based revenue analytics
 - [ ] Business intelligence dashboards
+- [ ] Funnel and segmentation analysis
+- [ ] Scoring model performance evaluation
+
+### V2.0 - Monitoring and Governance
+
 - [ ] AI performance and cost monitoring
 - [ ] Human approval and feedback mechanisms
+- [ ] Production error recovery
+- [ ] Automated monitoring and alerting
+- [ ] Business outcome measurement
+
+Future roadmap items represent proposed development scope and are not currently implemented.
+
+---
 
 ## 14. Current Development Status
 
@@ -374,7 +613,7 @@ These benefits represent intended business outcomes. Financial impact, time savi
 
 **Status:** Active development and validation
 
-**Last Updated:** November 30, 2026
+**Last Updated:** December 8, 2026
 
 Core lead processing, AI assessment, deterministic scoring, and routing functionality have been implemented.
 
@@ -382,7 +621,21 @@ All 28 defined component test cases have passed.
 
 Functional testing is 80% complete, with eight of ten defined scenarios completed.
 
+The repository now contains:
+
+- Seven core business and technical documents
+- Five workflow source exports
+- Three structured QA evidence files
+- Twenty-six visual evidence files
+- Versioned implementation and testing documentation
+
 Prompt injection testing is currently blocked by a suspected external AI API rate or quota limitation. Root cause investigation is pending.
+
+Repeated inquiry consistency evaluation remains outstanding.
+
+Repository documentation has been published, with final link verification, content review, and security validation remaining in progress.
+
+---
 
 ## 15. Known Limitations
 
@@ -391,10 +644,15 @@ Prompt injection testing is currently blocked by a suspected external AI API rat
 - Prompt injection resistance has not yet been verified.
 - Current scoring weights have not been calibrated using historical business outcomes.
 - Automated CRM actions and persistent data storage are not yet implemented.
+- Logical manual-review routing does not yet create an operational human-review queue.
 - Isolated testing components require synchronization with the primary workflow.
 - The routing validator has not undergone independent controlled failure testing.
+- Invalid classification scenarios were executed individually rather than through a consolidated automated test harness.
 - Automated production error recovery and monitoring remain future enhancements.
+- Published workflow exports require environment-specific configuration before execution.
 - Current testing does not establish production deployment readiness.
+
+---
 
 ## 16. Professional Competencies Demonstrated
 
@@ -407,6 +665,7 @@ Prompt injection testing is currently blocked by a suspected external AI API rat
 - Requirements traceability
 - Decision analysis
 - Risk and impact assessment
+- Business systems documentation
 
 ### Business Intelligence and Analytics
 
@@ -416,6 +675,7 @@ Prompt injection testing is currently blocked by a suspected external AI API rat
 - Data completeness metrics
 - Record reconciliation
 - Quality performance reporting
+- Structured data modeling
 
 ### AI and Business Systems
 
@@ -426,6 +686,7 @@ Prompt injection testing is currently blocked by a suspected external AI API rat
 - Workflow orchestration
 - Deterministic business logic
 - AI governance and defensive validation
+- Systems integration design
 
 ### Quality Assurance and Project Delivery
 
@@ -434,14 +695,30 @@ Prompt injection testing is currently blocked by a suspected external AI API rat
 - Negative testing
 - Automated assertions
 - Defect investigation
-- Root cause analysis
+- Root cause investigation
 - Change management
 - Versioning and baseline preservation
+- Technical documentation
+- Evidence-based project validation
+
+---
 
 ## 17. About the Project
 
 FlowPilot Revenue Intelligence OS is an independently developed portfolio capstone exploring the intersection of business strategy, analytics, intelligent automation, and operational systems.
 
 The project demonstrates an end-to-end approach to translating business requirements into technical solutions and validating those solutions through measurable quality controls.
+
+### Project Author
+
+**Rajahnah Matra**
+
+Business Strategy | Business Operations | Financial Analytics | AI-Enabled Business Systems
+
+- [LinkedIn](https://www.linkedin.com/in/rajahnahmatra/)
+- [GitHub](https://github.com/Rajahnah)
+- [Multi-Site Operations Command Center](https://github.com/Rajahnah/multi-site-operations-command-center)
+
+---
 
 **From business problem to measurable solution.**
