@@ -485,13 +485,15 @@ The expected rejection is an execution error rather than a successfully scored l
 
 Customer lead information may contain personally identifiable information, including names and email addresses.
 
-Current portfolio practices include:
+Current portfolio practices and publication requirements include:
 
 - Synthetic customer records for controlled testing.
-- Sanitized workflow exports.
-- Exclusion of API credentials from public implementation files.
+- Preparation of sanitized workflow exports.
+- Exclusion of sensitive API credentials from public implementation files.
 - Removal of environment-specific workflow metadata where applicable.
 - Separation of public documentation from private runtime configuration.
+
+Final verification of published workflow files and supporting evidence remains part of the repository security review.
 
 Production implementation would require additional controls for:
 
@@ -529,13 +531,40 @@ These are proposed extensions and are not part of the implemented 24-field Versi
 
 ## 17. Supporting Documentation
 
-- [Business Requirements](business-requirements.md)
+### Business and Technical Specifications
+
+- [Business Requirements Document](business-requirements.md)
 - [System Architecture](system-architecture.md)
+- [Business Rules Specification](business-rules.md)
+- [AI Governance and Risk Controls](ai-governance.md)
+
+### Workflow Implementation
+
 - [FlowPilot V1.2 Workflow](../workflows/flowpilot-v1.2.json)
-- [Business Rules Test Lab](../testing/business-rules-test-lab.json)
-- [Routing Test Lab](../testing/routing-test-lab.json)
-- [Invalid Classification Test Lab](../testing/invalid-classification-test-lab.json)
-- [Structured QA Reports](../testing/test-results/)
+- [FlowPilot V1.1 Workflow](../workflows/flowpilot-v1.1.json)
+
+### Quality Assurance Workflows
+
+- [Business Rules Test Lab](../workflows/business-rules-test-lab.json)
+- [Routing Test Lab](../workflows/routing-test-lab.json)
+- [Invalid Classification Test Lab](../workflows/invalid-classification-test-lab.json)
+
+### Quality Assurance Documentation
+
+- [Test Case Matrix](../testing/test-case-matrix.md)
+- [Defect Register](../testing/defect-register.md)
+
+### Structured QA Evidence
+
+- [Business Rules QA Report](../testing/test-results/business-rules-qa-report-v1.2.json)
+- [Routing QA Report](../testing/test-results/routing-qa-report-v1.2.json)
+- [Invalid Classification Rejection](../testing/test-results/invalid-classification-rejection.json)
+
+### Project Navigation
+
+- [Visual Evidence Library](../assets/screenshots/architecture/)
+- [Documentation Index](README.md)
+- [Main Project Overview](../README.md)
 
 ## 18. Document Summary
 
