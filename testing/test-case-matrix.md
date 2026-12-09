@@ -447,7 +447,7 @@ Requirement and acceptance criterion identifiers correspond to the Business Requ
 | Expected Completeness | 60% |
 | Expected Route | Low Priority — Nurture |
 | Current Status | BLOCKED |
-| Blocking Condition | AI provider request-limit or availability error |
+| Blocking Condition | AI provider request-limit error; precise error classification and underlying cause pending confirmation |
 
 The expected outcome is based on genuine customer evidence indicating direct service alignment, early research, no established budget, and unknown timeline and purchasing authority.
 
@@ -528,9 +528,14 @@ FlowPilot Version 1.2 remains a development prototype.
 
 ### Test Workflows
 
-- [Business Rules Test Lab](business-rules-test-lab.json)
-- [Routing Test Lab](routing-test-lab.json)
-- [Invalid Classification Test Lab](invalid-classification-test-lab.json)
+- [Business Rules Test Lab](../workflows/business-rules-test-lab.json)
+- [Routing Test Lab](../workflows/routing-test-lab.json)
+- [Invalid Classification Test Lab](../workflows/invalid-classification-test-lab.json)
+
+### Primary Workflow Implementation
+
+- [FlowPilot V1.2 Workflow](../workflows/flowpilot-v1.2.json)
+- [FlowPilot V1.1 Workflow](../workflows/flowpilot-v1.1.json)
 
 ### Structured Test Reports
 
@@ -538,17 +543,32 @@ FlowPilot Version 1.2 remains a development prototype.
 - [Routing QA Report](test-results/routing-qa-report-v1.2.json)
 - [Invalid Classification Rejection](test-results/invalid-classification-rejection.json)
 
-### Visual Evidence
+### Visual Testing Evidence
 
-- [Architecture and Testing Screenshots](../assets/screenshots/architecture/)
+- [Business Rules Test Lab](../assets/screenshots/architecture/Business%20Rules%20Test%20Lab.png)
+- [Business Rules QA Results](../assets/screenshots/architecture/12-business-rules-qa-results.png)
+- [Routing Test Lab Architecture](../assets/screenshots/architecture/13-routing-test-lab.webp.png)
+- [Routing QA Results](../assets/screenshots/architecture/14-routing-qa-results.png)
+- [Invalid Classification Rejection Evidence](../assets/screenshots/architecture/16-invalid-classification-rejection.png)
+- [Complete Visual Evidence Library](../assets/screenshots/architecture/)
 
 ### Requirements and Technical Documentation
 
-- [Business Requirements](../docs/business-requirements.md)
+- [Business Requirements Document](../docs/business-requirements.md)
 - [System Architecture](../docs/system-architecture.md)
 - [Data Dictionary](../docs/data-dictionary.md)
 - [Business Rules Specification](../docs/business-rules.md)
 - [AI Governance and Risk Controls](../docs/ai-governance.md)
+
+### Defect Management
+
+- [Defect Register](defect-register.md)
+
+### Project Navigation
+
+- [Quality Assurance Index](README.md)
+- [Documentation Index](../docs/README.md)
+- [Main Project Overview](../README.md)
 
 ## 20. Testing Summary
 
