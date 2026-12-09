@@ -122,8 +122,7 @@ The following risk ratings are qualitative assessments established for portfolio
 | AI-CTRL-011 | Invalid assessment rejection | Lead Scoring Engine | Implemented and tested |
 | AI-CTRL-012 | Bounded retry configuration | AI Lead Assessment | Configured; recovery effectiveness unverified |
 | AI-CTRL-013 | Isolated component testing | Three QA workflows | Implemented |
-| AI-CTRL-014 | Public workflow sanitization | Repository publication process | Implemented; final review pending |
-| AI-CTRL-015 | Human review queue | Future operational integration | Planned |
+| AI-CTRL-014 | Public workflow sanitization | Repository publication process | Sanitization performed; published-file verification pending || AI-CTRL-015 | Human review queue | Future operational integration | Planned |
 | AI-CTRL-016 | Persistent audit logging | Future database integration | Planned |
 | AI-CTRL-017 | Automated governance monitoring | Future monitoring architecture | Planned |
 | AI-CTRL-018 | Production authentication and access controls | Future deployment architecture | Planned |
@@ -436,7 +435,7 @@ FlowPilot depends on an external AI model for customer evidence classification.
 Observed development incidents have included:
 
 - Temporary AI service unavailability.
-- Request-limit or quota-related execution errors.
+- Request-limit errors, with the precise provider error classification and underlying cause pending confirmation.
 
 ### 18.1 Implemented Mitigation
 
@@ -461,11 +460,16 @@ FlowPilot processes customer information that may include personally identifiabl
 
 ### 19.1 Current Portfolio Controls
 
-- Synthetic customer records are used for controlled testing.
-- Public workflow exports exclude API credentials.
-- Environment-specific metadata is removed where applicable.
-- Public implementation evidence is separated from private runtime configuration.
-- The development environment is self-hosted through Docker.
+Current practices and publication requirements include:
+
+- Synthetic customer records for controlled testing.
+- Preparation of sanitized public workflow exports.
+- Exclusion of sensitive API credentials from public implementation files.
+- Removal of environment-specific metadata where applicable.
+- Separation of public implementation evidence from private runtime configuration.
+- A self-hosted n8n development environment using Docker.
+
+Final verification of published workflow files and supporting evidence remains part of the repository security review.
 
 Self-hosting n8n does not mean that all customer data remains local. Information supplied to an external AI provider is subject to that provider's applicable processing and retention arrangements.
 
@@ -603,26 +607,50 @@ Roadmap items represent proposed future development.
 
 ## 26. Supporting Evidence
 
-### Documentation
+### Business and Technical Documentation
 
-- [Business Requirements](business-requirements.md)
+- [Business Requirements Document](business-requirements.md)
 - [System Architecture](system-architecture.md)
 - [Data Dictionary](data-dictionary.md)
 - [Business Rules Specification](business-rules.md)
 
-### Implementation
+### Workflow Implementation
 
 - [FlowPilot V1.2 Workflow](../workflows/flowpilot-v1.2.json)
-- [Business Rules Test Lab](../testing/business-rules-test-lab.json)
-- [Routing Test Lab](../testing/routing-test-lab.json)
-- [Invalid Classification Test Lab](../testing/invalid-classification-test-lab.json)
+- [FlowPilot V1.1 Workflow](../workflows/flowpilot-v1.1.json)
 
-### Validation
+### Quality Assurance Workflows
+
+- [Business Rules Test Lab](../workflows/business-rules-test-lab.json)
+- [Routing Test Lab](../workflows/routing-test-lab.json)
+- [Invalid Classification Test Lab](../workflows/invalid-classification-test-lab.json)
+
+### Quality Assurance and Risk Traceability
+
+- [Test Case Matrix](../testing/test-case-matrix.md)
+- [Defect Register](../testing/defect-register.md)
+
+### Structured QA Evidence
 
 - [Business Rules QA Report](../testing/test-results/business-rules-qa-report-v1.2.json)
 - [Routing QA Report](../testing/test-results/routing-qa-report-v1.2.json)
 - [Invalid Classification Rejection](../testing/test-results/invalid-classification-rejection.json)
-- [Architecture and Testing Evidence](../assets/screenshots/architecture/)
+
+### Visual Governance Evidence
+
+- [AI Assessment Prompt](../assets/screenshots/architecture/02-ai-assessment-prompt.png)
+- [AI Assessment Configuration](../assets/screenshots/architecture/03-ai-assessment-configuration.png)
+- [Scoring Classification Validation](../assets/screenshots/architecture/08b-scoring-classification-validation.png)
+- [Numerical Score Validation](../assets/screenshots/architecture/08c-numerical-score-validation.png)
+- [Assessment Completeness Output](../assets/screenshots/architecture/09c-assessment-completeness-output.png)
+- [Routing Exception Handling](../assets/screenshots/architecture/10c-routing-exception-handling.png)
+- [Invalid Classification Rejection Evidence](../assets/screenshots/architecture/16-invalid-classification-rejection.png)
+- [Complete Visual Evidence Library](../assets/screenshots/architecture/)
+
+### Project Navigation
+
+- [Documentation Index](README.md)
+- [Main Project Overview](../README.md)
 
 ## 27. Governance Summary
 
