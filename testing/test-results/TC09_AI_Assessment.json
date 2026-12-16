@@ -1,0 +1,14 @@
+[
+  {
+    "output": {
+      "service_alignment": "partial",
+      "purchase_readiness": "early_research",
+      "budget_readiness": "not_established",
+      "implementation_timeline": "unknown",
+      "decision_authority": "unknown",
+      "business_need": "CRM integration and workflow automation",
+      "assessment_reason": "The customer mentions interest in CRM integration and workflow automation, which are relevant solution areas, but the inquiry lacks a specific operational requirement or detailed scope. Per BR-SA-003, mentioning CRM or business automation as possible solutions does not independently establish direct alignment. Furthermore, the customer explicitly states they are in the early research stage and have not established a budget. Implementation timeline and decision authority are not provided.",
+      "recommended_next_action": "Send educational resources regarding CRM integration and workflow automation to support their early research phase, and follow up to better understand their specific operational challenges."
+    }
+  }
+]
