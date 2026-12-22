@@ -8,6 +8,8 @@
 ![Functional Tests](https://img.shields.io/badge/Functional_Tests-9%2F10_Passed-blue)
 ![Platform](https://img.shields.io/badge/Platform-n8n-red)
 
+TL;DR: Built a hybrid AI + deterministic revenue intelligence workflow in n8n/Docker that turns unstructured inbound leads into 24-field standardized records, weighted scores, and prioritized routing—while strictly separating LLM evidence classification (Gemini) from explicit business rules. Backed by three isolated test labs (28/28 component tests, 32/32 scoring assertions, 6/6 routing controls, 5/5 prompt regression checks, plus injection-resistance validation TC09) and full enterprise documentation (BRD, Architecture, Data Dictionary, AI Governance, Defect Register).
+
 ## 1. Executive Summary
 
 FlowPilot Revenue Intelligence OS is a business systems and intelligent automation portfolio capstone designed to demonstrate how artificial intelligence, deterministic business rules, workflow automation, CRM systems, and business analytics can support go-to-market operations.
